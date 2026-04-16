@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yaseen Motors — Premium Used Cars in Karachi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F5F3EE;--cream:#E2DECE;--forest:#2A5C38;--mid-green:#3E8050;--sage:#B8A878;--dark-forest:#1e2a1a;--text-dark:#1a1f17;--text-mid:#4a5244;--text-light:#7a8474}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--ivory);color:var(--text-dark);overflow-x:hidden}
+
+/* TICKER */
+.ticker-wrap{background:var(--dark-forest);padding:9px 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-block;animation:tickerScroll 32s linear infinite}
+.ticker-inner span{display:inline-block;padding:0 36px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage)}
+.ticker-inner span::after{content:'◆';margin-left:36px;color:var(--forest);font-size:8px}
+@keyframes tickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:500;background:var(--ivory);border-bottom:1px solid var(--cream);padding:0 clamp(16px,5vw,80px);display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:clamp(19px,2.4vw,25px);font-weight:600;color:var(--dark-forest);letter-spacing:.04em;text-decoration:none;flex-shrink:0}
+.nav-logo span{color:var(--forest);font-style:italic}
+.nav-links{display:flex;gap:clamp(16px,2.5vw,36px);list-style:none}
+.nav-links a{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-mid);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--forest)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn-call{display:flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.05em;color:var(--text-mid);text-decoration:none;padding:8px 14px;border:1px solid var(--cream);border-radius:40px;transition:all .2s;white-space:nowrap}
+.btn-call:hover{border-color:var(--forest);color:var(--forest)}
+.btn-whatsapp{display:flex;align-items:center;gap:7px;background:var(--forest);color:#fff;padding:10px 18px;border-radius:40px;font-size:12px;letter-spacing:.05em;text-decoration:none;transition:background .2s;white-space:nowrap}
+.btn-whatsapp:hover{background:var(--mid-green)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;flex-shrink:0}
+.hamburger span{width:24px;height:2px;background:var(--dark-forest);display:block;transition:all .3s}
+
+/* MOBILE MENU */
+.mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;background:var(--ivory);border-bottom:1px solid var(--cream);padding:16px clamp(16px,5vw,80px) 24px;z-index:499;flex-direction:column;gap:0;box-shadow:0 8px 32px rgba(0,0,0,.08)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-mid);text-decoration:none;padding:14px 0;border-bottom:1px solid var(--cream);transition:color .2s}
+.mobile-menu a:hover{color:var(--forest)}
+.mobile-menu .mob-wa{margin-top:16px;background:var(--forest);color:#fff;padding:14px;border-radius:40px;text-align:center;font-size:13px;letter-spacing:.06em;border-bottom:none;display:flex;align-items:center;justify-content:center;gap:8px}
+
+/* HERO */
+.hero{min-height:calc(100vh - 68px);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.hero-left{background:var(--dark-forest);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(36px,6vw,96px) clamp(24px,5vw,80px) clamp(48px,7vw,96px);position:relative}
+.hero-left::after{content:'';position:absolute;top:0;right:-1px;bottom:0;width:2px;background:var(--sage);opacity:.25}
+.hero-eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);margin-bottom:28px;display:flex;align-items:center;gap:12px}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--sage)}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,6.5vw,96px);line-height:.93;font-weight:300;color:var(--ivory);margin-bottom:28px}
+.hero-title em{font-style:italic;color:var(--sage);display:block}
+.hero-desc{font-size:clamp(13px,1.2vw,15px);color:rgba(242,241,238,.5);line-height:1.8;max-width:380px;margin-bottom:40px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.cta-primary{background:var(--sage);color:var(--dark-forest);padding:14px 30px;border-radius:4px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;text-decoration:none;transition:all .2s}
+.cta-primary:hover{background:#ccbd91}
+.cta-outline{border:1px solid rgba(184,168,120,.4);color:var(--sage);padding:14px 30px;border-radius:4px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:9px;transition:all .2s}
+.cta-outline:hover{border-color:var(--sage);background:rgba(184,168,120,.08)}
+.hero-stats{display:flex;gap:28px;margin-top:44px;padding-top:32px;border-top:1px solid rgba(255,255,255,.08)}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.2vw,40px);font-weight:300;color:var(--ivory);line-height:1}
+.stat-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(242,241,238,.35);margin-top:4px}
+.hero-right{position:relative;overflow:hidden}
+.hero-right img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.hero-right-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,31,23,.18) 0%,transparent 60%)}
+.hero-badge{position:absolute;bottom:clamp(20px,4vw,40px);left:clamp(16px,3vw,40px);background:var(--ivory);padding:16px 20px;border-radius:4px;border-left:3px solid var(--forest);box-shadow:0 16px 48px rgba(0,0,0,.22);max-width:210px}
+.hero-badge-title{font-size:13px;font-weight:500;color:var(--dark-forest);margin-bottom:3px;display:flex;align-items:center;gap:7px}
+.hero-badge-sub{font-size:11px;color:var(--text-light)}
+.badge-dot{width:7px;height:7px;background:var(--forest);border-radius:50%;flex-shrink:0;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.35)}}
+
+/* MARQUEE */
+.marquee-strip{background:var(--forest);padding:14px 0;overflow:hidden;white-space:nowrap}
+.marquee-inner{display:inline-block;animation:marquee 22s linear infinite}
+.marquee-inner span{display:inline-block;font-family:'Cormorant Garamond',serif;font-size:clamp(15px,1.8vw,21px);font-style:italic;color:rgba(255,255,255,.88);padding:0 clamp(16px,2.5vw,44px)}
+.marquee-inner .dot{color:var(--sage);font-style:normal;font-size:10px}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTION COMMON */
+section{padding:clamp(56px,8vw,112px) clamp(16px,5vw,80px)}
+.section-label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--forest);display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.section-label::before{content:'';width:22px;height:1px;background:var(--forest)}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4.5vw,60px);line-height:1.05;font-weight:300;color:var(--dark-forest)}
+.section-title em{font-style:italic;color:var(--forest)}
+
+/* INVENTORY */
+#inventory{background:var(--ivory)}
+.inventory-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:clamp(32px,5vw,64px);gap:20px;flex-wrap:wrap}
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.filter-tab{padding:8px 18px;border-radius:40px;border:1px solid var(--cream);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;color:var(--text-mid);background:transparent;transition:all .2s;font-family:'DM Sans',sans-serif}
+.filter-tab.active,.filter-tab:hover{background:var(--forest);border-color:var(--forest);color:#fff}
+.car-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:clamp(16px,2.5vw,28px)}
+
+/* CAR CARD */
+.car-card{background:#fff;border-radius:8px;overflow:hidden;border:1px solid var(--cream);transition:transform .3s,box-shadow .3s;cursor:pointer;position:relative}
+.car-card:hover{transform:translateY(-5px);box-shadow:0 20px 56px rgba(42,92,56,.13)}
+.car-card:hover .car-view-btn{opacity:1;transform:translateY(0)}
+.car-img-wrap{position:relative;height:clamp(175px,20vw,230px);overflow:hidden;background:var(--cream)}
+.car-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s;display:block}
+.car-card:hover .car-img-wrap img{transform:scale(1.05)}
+.car-img-count{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:10.5px;padding:4px 9px;border-radius:20px;backdrop-filter:blur(4px)}
+.car-status-badge{position:absolute;top:14px;left:14px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:40px}
+.badge-available{background:var(--forest);color:#fff}
+.badge-sold{background:var(--text-light);color:#fff}
+.car-view-btn{position:absolute;inset:0;background:rgba(42,92,56,.82);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:all .3s;font-family:'DM Sans',sans-serif}
+.car-body{padding:clamp(14px,1.8vw,22px)}
+.car-make{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-light);margin-bottom:5px}
+.car-name{font-family:'Cormorant Garamond',serif;font-size:clamp(19px,2vw,24px);font-weight:600;color:var(--dark-forest);line-height:1.2;margin-bottom:12px}
+.car-specs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.spec-item{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--text-mid);background:var(--ivory);padding:5px 10px;border-radius:4px}
+.car-footer{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--cream);gap:10px;flex-wrap:wrap}
+.car-price{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.2vw,26px);font-weight:600;color:var(--forest)}
+.car-price span{font-family:'DM Sans',sans-serif;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-light);font-weight:400;margin-left:3px}
+.car-inquire{background:var(--forest);color:#fff;padding:9px 18px;border-radius:4px;font-size:11.5px;letter-spacing:.06em;text-decoration:none;transition:background .2s;white-space:nowrap}
+.car-inquire:hover{background:var(--mid-green)}
+
+/* MODAL OVERLAY */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:1000;display:none;align-items:flex-start;justify-content:center;padding:clamp(8px,2vw,32px);backdrop-filter:blur(4px);overflow-y:auto}
+.modal-overlay.open{display:flex}
+.modal{background:var(--ivory);border-radius:10px;width:100%;max-width:960px;position:relative;margin:auto;animation:modalIn .28s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.96) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--ivory);border-bottom:1px solid var(--cream);border-radius:10px 10px 0 0;position:sticky;top:0;z-index:5}
+.modal-topbar-title{font-family:'Cormorant Garamond',serif;font-size:clamp(16px,2vw,20px);font-weight:600;color:var(--dark-forest)}
+.modal-close-btn{background:var(--cream);border:none;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;color:var(--text-dark);transition:background .2s;flex-shrink:0}
+.modal-close-btn:hover{background:var(--sage)}
+.modal-body{padding:clamp(16px,3vw,36px)}
+
+/* GALLERY */
+.gallery{margin-bottom:28px}
+.gallery-main{position:relative;border-radius:8px;overflow:hidden;background:var(--cream);margin-bottom:10px;aspect-ratio:16/9;max-height:420px}
+.gallery-main img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
+.gallery-main img.switching{opacity:0}
+.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.42);border:none;color:#fff;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;transition:background .2s;z-index:2}
+.gallery-arrow:hover{background:rgba(0,0,0,.7)}
+.gallery-prev{left:12px}
+.gallery-next{right:12px}
+.gallery-counter{position:absolute;bottom:12px;right:14px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;padding:4px 10px;border-radius:20px;backdrop-filter:blur(4px)}
+.gallery-thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.gallery-thumbs::-webkit-scrollbar{height:3px}
+.gallery-thumbs::-webkit-scrollbar-thumb{background:var(--cream);border-radius:2px}
+.gallery-thumb{width:clamp(56px,9vw,84px);height:clamp(40px,6.5vw,60px);object-fit:cover;border-radius:4px;cursor:pointer;opacity:.5;transition:opacity .2s;flex-shrink:0;border:2px solid transparent}
+.gallery-thumb.active{opacity:1;border-color:var(--forest)}
+
+/* MODAL INFO */
+.modal-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,44px)}
+.modal-make{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-light);margin-bottom:6px}
+.modal-name{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3.2vw,38px);font-weight:600;color:var(--dark-forest);line-height:1.15;margin-bottom:4px}
+.modal-variant{font-size:13px;color:var(--text-light);margin-bottom:18px}
+.modal-price{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3.5vw,40px);font-weight:700;color:var(--forest);margin-bottom:22px;line-height:1}
+.modal-price span{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:400;color:var(--text-light);margin-left:5px}
+.modal-specs-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.mspec{background:#fff;border:1px solid var(--cream);border-radius:6px;padding:11px 13px}
+.mspec-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-light);margin-bottom:3px}
+.mspec-value{font-size:13.5px;font-weight:500;color:var(--text-dark)}
+.modal-desc{font-size:13.5px;color:var(--text-mid);line-height:1.8;margin-bottom:22px}
+.modal-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.modal-wa{display:flex;align-items:center;gap:8px;background:var(--forest);color:#fff;padding:14px 26px;border-radius:4px;font-size:13px;letter-spacing:.06em;font-weight:500;text-decoration:none;transition:background .2s}
+.modal-wa:hover{background:var(--mid-green)}
+.modal-call{display:flex;align-items:center;gap:8px;border:1px solid var(--cream);color:var(--text-mid);padding:14px 26px;border-radius:4px;font-size:13px;letter-spacing:.06em;text-decoration:none;transition:all .2s}
+.modal-call:hover{border-color:var(--forest);color:var(--forest)}
+.modal-features-title{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-light);margin-bottom:12px}
+.features-list{display:flex;flex-wrap:wrap;gap:8px}
+.feat-tag{background:#fff;border:1px solid var(--cream);padding:7px 13px;border-radius:4px;font-size:12px;color:var(--text-mid)}
+
+/* WHY */
+#why{background:var(--dark-forest);display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;overflow:hidden}
+.why-left{padding:clamp(48px,7vw,96px) clamp(24px,5vw,80px);display:flex;flex-direction:column;justify-content:center}
+.why-left .section-label{color:var(--sage)}
+.why-left .section-label::before{background:var(--sage)}
+.why-left .section-title{color:var(--ivory)}
+.why-desc{font-size:clamp(13px,1.2vw,15px);color:rgba(242,241,238,.5);line-height:1.9;margin:22px 0 40px;max-width:420px}
+.features-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.8vw,20px)}
+.feature-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:clamp(14px,2vw,22px);transition:background .2s}
+.feature-card:hover{background:rgba(255,255,255,.07)}
+.feature-icon{width:38px;height:38px;background:rgba(184,168,120,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:12px}
+.feature-title{font-size:13.5px;font-weight:500;color:var(--ivory);margin-bottom:5px}
+.feature-desc{font-size:12px;color:rgba(242,241,238,.42);line-height:1.7}
+.why-right{position:relative;min-height:480px}
+.why-right img{width:100%;height:100%;object-fit:cover;display:block}
+.why-right::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--dark-forest) 0%,transparent 45%);z-index:1}
+.why-tag{position:absolute;top:36px;right:36px;z-index:2;background:var(--forest);color:#fff;padding:14px 20px;border-radius:4px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.why-tag strong{display:block;font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:400;font-style:italic;letter-spacing:0;margin-bottom:2px}
+
+/* PROCESS */
+#process{background:var(--cream)}
+.process-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:1px;background:rgba(42,92,56,.15);border:1px solid rgba(42,92,56,.15);border-radius:8px;overflow:hidden;margin-top:clamp(36px,5vw,64px)}
+.process-step{background:var(--cream);padding:clamp(22px,3vw,38px) clamp(18px,2.5vw,30px)}
+.step-num{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,5vw,68px);font-weight:300;color:rgba(42,92,56,.12);line-height:1;margin-bottom:14px}
+.step-title{font-size:clamp(14px,1.4vw,17px);font-weight:500;color:var(--dark-forest);margin-bottom:9px}
+.step-desc{font-size:12.5px;color:var(--text-mid);line-height:1.7}
+
+/* REVIEWS */
+#reviews{background:var(--ivory)}
+.reviews-header{display:grid;grid-template-columns:1fr auto;align-items:flex-end;gap:16px;margin-bottom:clamp(32px,5vw,56px);flex-wrap:wrap}
+.rating-pill{display:flex;align-items:center;gap:10px;background:var(--forest);color:#fff;padding:11px 22px;border-radius:40px;white-space:nowrap}
+.rating-pill .stars{color:var(--sage);font-size:13px}
+.rating-pill .score{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600}
+.rating-pill .count{font-size:11.5px;opacity:.7}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:clamp(14px,2vw,22px)}
+.review-card{background:#fff;border:1px solid var(--cream);border-radius:8px;padding:clamp(18px,2.2vw,28px)}
+.review-stars{color:var(--sage);font-size:13px;margin-bottom:14px}
+.review-text{font-size:13.5px;line-height:1.8;color:var(--text-mid);margin-bottom:18px;font-style:italic}
+.review-author{display:flex;align-items:center;gap:11px}
+.author-avatar{width:38px;height:38px;border-radius:50%;background:var(--forest);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-family:'Cormorant Garamond',serif;font-weight:600;flex-shrink:0}
+.author-name{font-size:13.5px;font-weight:500;color:var(--dark-forest)}
+.author-car{font-size:11.5px;color:var(--text-light);margin-top:2px}
+
+/* CONTACT */
+#contact{background:var(--dark-forest);display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;overflow:hidden}
+.contact-left{padding:clamp(48px,7vw,96px) clamp(24px,5vw,80px)}
+.contact-left .section-label{color:var(--sage)}
+.contact-left .section-label::before{background:var(--sage)}
+.contact-left .section-title{color:var(--ivory);margin-bottom:36px}
+.contact-items{display:flex;flex-direction:column;gap:22px}
+.contact-item{display:flex;gap:14px;align-items:flex-start}
+.contact-icon{width:42px;height:42px;background:rgba(184,168,120,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.contact-label{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(242,241,238,.38);margin-bottom:4px}
+.contact-value{font-size:clamp(12.5px,1.2vw,14.5px);color:var(--ivory);line-height:1.6}
+.contact-value a{color:var(--ivory);text-decoration:none}
+.contact-value a:hover{color:var(--sage)}
+.contact-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.contact-wa{display:flex;align-items:center;gap:9px;background:#25D366;color:#fff;padding:13px 26px;border-radius:4px;font-size:12.5px;letter-spacing:.06em;font-weight:500;text-decoration:none;transition:opacity .2s}
+.contact-wa:hover{opacity:.88}
+.contact-call{display:flex;align-items:center;gap:9px;border:1px solid rgba(184,168,120,.3);color:var(--sage);padding:13px 26px;border-radius:4px;font-size:12.5px;letter-spacing:.06em;text-decoration:none;transition:all .2s}
+.contact-call:hover{background:rgba(184,168,120,.1)}
+.contact-right{background:var(--forest);padding:clamp(48px,7vw,96px) clamp(24px,5vw,80px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.contact-right::before{content:'YM';position:absolute;bottom:-20px;right:-16px;font-family:'Cormorant Garamond',serif;font-size:180px;font-weight:700;color:rgba(255,255,255,.04);line-height:1;pointer-events:none}
+.hours-title{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,2.8vw,34px);font-weight:300;color:#fff;margin-bottom:28px}
+.hours-list{display:flex;flex-direction:column}
+.hours-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1);gap:8px;flex-wrap:wrap}
+.hours-row:last-child{border-bottom:none}
+.hours-day{font-size:12.5px;color:rgba(255,255,255,.58)}
+.hours-time{font-size:12.5px;color:#fff;font-weight:500;text-align:right}
+
+/* FOOTER */
+footer{background:var(--dark-forest);border-top:1px solid rgba(255,255,255,.06);padding:28px clamp(16px,5vw,80px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--ivory);letter-spacing:.04em}
+.footer-logo span{color:var(--sage);font-style:italic}
+.footer-text{font-size:11.5px;color:rgba(242,241,238,.32);text-align:center}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left{padding:clamp(36px,6vw,72px) clamp(20px,5vw,56px) 44px}
+  .hero-left::after{display:none}
+  .hero-right{height:56vw;min-height:260px}
+  .hero-stats{flex-direction:row;gap:24px}
+  #why{grid-template-columns:1fr}
+  .why-right{min-height:280px;order:-1}
+  .why-right::before{background:linear-gradient(to bottom,var(--dark-forest) 0%,transparent 50%)}
+  #contact{grid-template-columns:1fr}
+  .contact-right{padding:clamp(36px,6vw,72px) clamp(20px,5vw,56px)}
+  .modal-info-grid{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .nav-links,.btn-call{display:none}
+  .hamburger{display:flex}
+  .hero-right{height:62vw;min-height:220px}
+  .hero-badge{left:16px;bottom:16px;padding:12px 16px}
+  .features-grid{grid-template-columns:1fr}
+  .reviews-header{grid-template-columns:1fr}
+  .gallery-arrow{width:34px;height:34px;font-size:17px}
+}
+@media(max-width:420px){
+  .hero-ctas{flex-direction:column}
+  .cta-primary,.cta-outline{text-align:center;justify-content:center}
+  .contact-ctas{flex-direction:column}
+  .contact-wa,.contact-call{justify-content:center}
+  .modal-ctas{flex-direction:column}
+  .modal-wa,.modal-call{justify-content:center;text-align:center}
+  .modal-specs-grid{grid-template-columns:1fr 1fr}
+}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:var(--cream);border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-inner">
+    <span>Toyota Corolla 2022 Altis X — PKR 68 Lac</span>
+    <span>Honda Civic 2021 Oriel Turbo — PKR 74 Lac</span>
+    <span>Toyota Fortuner 2020 Sigma 4 — PKR 1.35 Crore</span>
+    <span>Suzuki Alto 2023 VXL — PKR 26 Lac</span>
+    <span>Toyota Fortuner 2022 Legender — PKR 1.55 Crore</span>
+    <span>Toyota Corolla 2021 Grande 1.8 — PKR 72 Lac</span>
+    <span>Toyota Corolla 2022 Altis X — PKR 68 Lac</span>
+    <span>Honda Civic 2021 Oriel Turbo — PKR 74 Lac</span>
+    <span>Toyota Fortuner 2020 Sigma 4 — PKR 1.35 Crore</span>
+    <span>Suzuki Alto 2023 VXL — PKR 26 Lac</span>
+    <span>Toyota Fortuner 2022 Legender — PKR 1.55 Crore</span>
+    <span>Toyota Corolla 2021 Grande 1.8 — PKR 72 Lac</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Yaseen <span>Motors</span></a>
+  <ul class="nav-links">
+    <li><a href="#inventory">Inventory</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a class="btn-call" href="tel:+923312620016">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.92-1.06a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.82 16z"/></svg>
+      0331 2620016
+    </a>
+    <a class="btn-whatsapp" href="https://wa.me/923312620016" target="_blank">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+    <div class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#inventory" onclick="closeMenu()">Inventory</a>
+  <a href="#why" onclick="closeMenu()">Why Us</a>
+  <a href="#process" onclick="closeMenu()">Process</a>
+  <a href="#reviews" onclick="closeMenu()">Reviews</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <a class="mob-wa" href="https://wa.me/923312620016" target="_blank" onclick="closeMenu()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    WhatsApp Us
+  </a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Khalid Bin Waleed Rd · Karachi</div>
+    <h1 class="hero-title">Find Your<br><em>Perfect</em><br>Drive.</h1>
+    <p class="hero-desc">Verified used &amp; new cars with complete documentation, genuine mileage, and zero hidden surprises. Your trust is our reputation — since day one.</p>
+    <div class="hero-ctas">
+      <a class="cta-primary" href="#inventory">Browse Inventory →</a>
+      <a class="cta-outline" href="https://wa.me/923312620016" target="_blank">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        WhatsApp Us
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">200+</div><div class="stat-label">Cars Sold</div></div>
+      <div class="stat-item"><div class="stat-num">4.8★</div><div class="stat-label">Rating</div></div>
+      <div class="stat-item"><div class="stat-num">15+</div><div class="stat-label">Yrs Active</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=1200&q=80" alt="Yaseen Motors premium car">
+    <div class="hero-right-overlay"></div>
+    <div class="hero-badge">
+      <div class="hero-badge-title"><span class="badge-dot"></span>All Cars Verified</div>
+      <div class="hero-badge-sub">Full inspection before every listing</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-inner">
+    <span>Toyota</span><span class="dot">◆</span><span>Honda</span><span class="dot">◆</span>
+    <span>Suzuki</span><span class="dot">◆</span><span>Daihatsu</span><span class="dot">◆</span>
+    <span>Subaru</span><span class="dot">◆</span><span>Verified Inventory</span><span class="dot">◆</span>
+    <span>Zero Hidden Surprises</span><span class="dot">◆</span>
+    <span>Toyota</span><span class="dot">◆</span><span>Honda</span><span class="dot">◆</span>
+    <span>Suzuki</span><span class="dot">◆</span><span>Daihatsu</span><span class="dot">◆</span>
+    <span>Subaru</span><span class="dot">◆</span><span>Verified Inventory</span><span class="dot">◆</span>
+    <span>Zero Hidden Surprises</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- INVENTORY -->
+<section id="inventory">
+  <div class="inventory-header">
+    <div>
+      <div class="section-label">Current Stock</div>
+      <h2 class="section-title">Our <em>Inventory</em></h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterCars('all',this)">All</button>
+      <button class="filter-tab" onclick="filterCars('sedan',this)">Sedan</button>
+      <button class="filter-tab" onclick="filterCars('suv',this)">SUV</button>
+      <button class="filter-tab" onclick="filterCars('hatchback',this)">Hatchback</button>
+    </div>
+  </div>
+  <div class="car-grid" id="carGrid">
+
+    <div class="car-card" data-type="sedan" onclick="openModal('corolla22')">
+      <div class="car-img-wrap">
+        <img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=600&q=80" alt="Toyota Corolla Altis X 2022" loading="lazy">
+        <div class="car-status-badge badge-available">Available</div>
+        <div class="car-img-count">📷 5 photos</div>
+        <div class="car-view-btn"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</div>
+      </div>
+      <div class="car-body">
+        <div class="car-make">Toyota · 2022</div>
+        <div class="car-name">Corolla Altis X<br>1.6 CVT</div>
+        <div class="car-specs"><div class="spec-item">⚡ 1.6L CVT</div><div class="spec-item">📍 45,000 km</div><div class="spec-item">🎨 Pearl White</div></div>
+        <div class="car-footer">
+          <div class="car-price">68 Lac <span>PKR</span></div>
+          <a class="car-inquire" href="https://wa.me/923312620016?text=Interested%20in%20Corolla%20Altis%20X%202022" target="_blank" onclick="event.stopPropagation()">Inquire →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="car-card" data-type="sedan" onclick="openModal('corolla21')">
+      <div class="car-img-wrap">
+        <img src="https://images.unsplash.com/photo-1590362891991-f776e747a588?w=600&q=80" alt="Toyota Corolla Grande 2021" loading="lazy">
+        <div class="car-status-badge badge-available">Available</div>
+        <div class="car-img-count">📷 5 photos</div>
+        <div class="car-view-btn"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</div>
+      </div>
+      <div class="car-body">
+        <div class="car-make">Toyota · 2021</div>
+        <div class="car-name">Corolla Grande<br>1.8 CVT</div>
+        <div class="car-specs"><div class="spec-item">⚡ 1.8L CVT</div><div class="spec-item">📍 62,000 km</div><div class="spec-item">🎨 Graphite</div></div>
+        <div class="car-footer">
+          <div class="car-price">72 Lac <span>PKR</span></div>
+          <a class="car-inquire" href="https://wa.me/923312620016?text=Interested%20in%20Corolla%20Grande%202021" target="_blank" onclick="event.stopPropagation()">Inquire →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="car-card" data-type="sedan" onclick="openModal('civic21')">
+      <div class="car-img-wrap">
+        <img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=600&q=80" alt="Honda Civic Oriel Turbo 2021" loading="lazy">
+        <div class="car-status-badge badge-available">Available</div>
+        <div class="car-img-count">📷 4 photos</div>
+        <div class="car-view-btn"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</div>
+      </div>
+      <div class="car-body">
+        <div class="car-make">Honda · 2021</div>
+        <div class="car-name">Civic Oriel<br>1.5 Turbo CVT</div>
+        <div class="car-specs"><div class="spec-item">⚡ 1.5T CVT</div><div class="spec-item">📍 55,000 km</div><div class="spec-item">🎨 Lunar Silver</div></div>
+        <div class="car-footer">
+          <div class="car-price">74 Lac <span>PKR</span></div>
+          <a class="car-inquire" href="https://wa.me/923312620016?text=Interested%20in%20Civic%20Oriel%20Turbo%202021" target="_blank" onclick="event.stopPropagation()">Inquire →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="car-card" data-type="suv" onclick="openModal('fortuner20')">
+      <div class="car-img-wrap">
+        <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&q=80" alt="Toyota Fortuner Sigma 4 2020" loading="lazy">
+        <div class="car-status-badge badge-available">Available</div>
+        <div class="car-img-count">📷 5 photos</div>
+        <div class="car-view-btn"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</div>
+      </div>
+      <div class="car-body">
+        <div class="car-make">Toyota · 2020</div>
+        <div class="car-name">Fortuner Sigma 4<br>2.8 Diesel 4×4 AT</div>
+        <div class="car-specs"><div class="spec-item">⚡ 2.8L D-4D</div><div class="spec-item">📍 78,000 km</div><div class="spec-item">🎨 Super White</div></div>
+        <div class="car-footer">
+          <div class="car-price">1.35 Cr <span>PKR</span></div>
+          <a class="car-inquire" href="https://wa.me/923312620016?text=Interested%20in%20Fortuner%20Sigma4%202020" target="_blank" onclick="event.stopPropagation()">Inquire →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="car-card" data-type="suv" onclick="openModal('fortuner22')">
+      <div class="car-img-wrap">
+        <img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?w=600&q=80" alt="Toyota Fortuner Legender 2022" loading="lazy">
+        <div class="car-status-badge badge-available">Available</div>
+        <div class="car-img-count">📷 5 photos</div>
+        <div class="car-view-btn"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</div>
+      </div>
+      <div class="car-body">
+        <div class="car-make">Toyota · 2022</div>
+        <div class="car-name">Fortuner Legender<br>2.7 Petrol AT</div>
+        <div class="car-specs"><div class="spec-item">⚡ 2.7L AT</div><div class="spec-item">📍 40,000 km</div><div class="spec-item">🎨 Attitude Black</div></div>
+        <div class="car-footer">
+          <div class="car-price">1.55 Cr <span>PKR</span></div>
+          <a class="car-inquire" href="https://wa.me/923312620016?text=Interested%20in%20Fortuner%20Legender%202022" target="_blank" onclick="event.stopPropagation()">Inquire →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="car-card" data-type="hatchback" onclick="openModal('alto23')">
+      <div class="car-img-wrap">
+        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=80" alt="Suzuki Alto VXL 2023" loading="lazy">
+        <div class="car-status-badge badge-available">Available</div>
+        <div class="car-img-count">📷 4 photos</div>
+        <div class="car-view-btn"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</div>
+      </div>
+      <div class="car-body">
+        <div class="car-make">Suzuki · 2023</div>
+        <div class="car-name">Alto VXL<br>0.66 AGS</div>
+        <div class="car-specs"><div class="spec-item">⚡ 660cc AGS</div><div class="spec-item">📍 18,000 km</div><div class="spec-item">🎨 Cerulean Blue</div></div>
+        <div class="car-footer">
+          <div class="car-price">26 Lac <span>PKR</span></div>
+          <a class="car-inquire" href="https://wa.me/923312620016?text=Interested%20in%20Alto%20VXL%202023" target="_blank" onclick="event.stopPropagation()">Inquire →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CAR DETAIL MODAL -->
+<div class="modal-overlay" id="carModal" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modalInner">
+    <div class="modal-topbar">
+      <div class="modal-topbar-title" id="modalTopTitle">Car Details</div>
+      <button class="modal-close-btn" onclick="closeModal()" aria-label="Close modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="gallery">
+        <div class="gallery-main">
+          <img id="galleryMainImg" src="" alt="Car photo">
+          <button class="gallery-arrow gallery-prev" onclick="galleryNav(-1)" aria-label="Previous">&#8592;</button>
+          <button class="gallery-arrow gallery-next" onclick="galleryNav(1)" aria-label="Next">&#8594;</button>
+          <div class="gallery-counter" id="galleryCounter">1 / 5</div>
+        </div>
+        <div class="gallery-thumbs" id="galleryThumbs"></div>
+      </div>
+      <div class="modal-info-grid">
+        <div>
+          <div class="modal-make" id="mMake"></div>
+          <div class="modal-name" id="mName"></div>
+          <div class="modal-variant" id="mVariant"></div>
+          <div class="modal-price" id="mPrice"></div>
+          <div class="modal-specs-grid" id="mSpecs"></div>
+          <div class="modal-desc" id="mDesc"></div>
+          <div class="modal-ctas" id="mCtas"></div>
+        </div>
+        <div>
+          <div class="modal-features-title">Features &amp; Highlights</div>
+          <div class="features-list" id="mFeatures"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-left">
+    <div class="section-label">Our Promise</div>
+    <h2 class="section-title">Why Choose <em>Yaseen Motors</em></h2>
+    <p class="why-desc">We've been in the business long enough to know what matters: honest pricing, clean paperwork, and cars you can actually trust. No drama, no surprises.</p>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">🔍</div><div class="feature-title">Full Inspection</div><div class="feature-desc">Every car undergoes a complete mechanical &amp; cosmetic check before being listed.</div></div>
+      <div class="feature-card"><div class="feature-icon">📋</div><div class="feature-title">Clean Docs</div><div class="feature-desc">100% verified paperwork — ownership, tax token, and transfer documentation ready.</div></div>
+      <div class="feature-card"><div class="feature-icon">💰</div><div class="feature-title">No Hidden Charges</div><div class="feature-desc">Transparent pricing. What you see is what you pay — no last-minute extras.</div></div>
+      <div class="feature-card"><div class="feature-icon">🤝</div><div class="feature-title">After-Sale Support</div><div class="feature-desc">We stay available after purchase for documentation help and guidance.</div></div>
+    </div>
+  </div>
+  <div class="why-right">
+    <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900&q=80" alt="Premium cars">
+    <div class="why-tag"><strong>15+</strong>Years of Trust</div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label">How It Works</div>
+  <h2 class="section-title">Simple. <em>Transparent.</em> Done.</h2>
+  <div class="process-grid">
+    <div class="process-step"><div class="step-num">01</div><div class="step-title">Browse &amp; Shortlist</div><div class="step-desc">Explore our verified inventory online or visit us on Khalid Bin Waleed Road. WhatsApp us anytime for any specific requirement.</div></div>
+    <div class="process-step"><div class="step-num">02</div><div class="step-title">Inspect &amp; Test Drive</div><div class="step-desc">Come in for a full walkthrough and test drive. Bring your own mechanic — we have nothing to hide.</div></div>
+    <div class="process-step"><div class="step-num">03</div><div class="step-title">Agree on Price</div><div class="step-desc">Straightforward negotiation. Transparent pricing with no hidden charges. Finance options available through partner banks.</div></div>
+    <div class="process-step"><div class="step-num">04</div><div class="step-title">Paperwork &amp; Handover</div><div class="step-desc">Complete transfer documentation handled by us. Drive away same day with all papers fully in order.</div></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header">
+    <div><div class="section-label">Client Reviews</div><h2 class="section-title">What Our <em>Customers</em> Say</h2></div>
+    <div class="rating-pill"><span class="stars">★★★★★</span><span class="score">4.8</span><span class="count">/ 5.0</span></div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"Bought a Fortuner from Yaseen Motors. The process was smooth — all papers were ready, genuine mileage confirmed. No regrets at all."</div><div class="review-author"><div class="author-avatar">A</div><div><div class="author-name">Ahmed Raza</div><div class="author-car">Toyota Fortuner 2020</div></div></div></div>
+    <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"Very honest dealings. They pointed out a minor issue themselves before I even asked — and fixed it at no charge. That's rare in Karachi."</div><div class="review-author"><div class="author-avatar">S</div><div><div class="author-name">Sara Hafeez</div><div class="author-car">Honda Civic Oriel 2021</div></div></div></div>
+    <div class="review-card"><div class="review-stars">★★★★☆</div><div class="review-text">"Good experience overall. Got a well-maintained Corolla at a fair price. Transfer was fast. Would definitely come back next time."</div><div class="review-author"><div class="author-avatar">F</div><div><div class="author-name">Farhan Qureshi</div><div class="author-car">Toyota Corolla Altis 2022</div></div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Visit Us or<br><em>WhatsApp</em> First</h2>
+    <div class="contact-items">
+      <div class="contact-item"><div class="contact-icon">📍</div><div><div class="contact-label">Address</div><div class="contact-value">151-M Laiba Tower Block-2,<br>Khalid Bin Waleed Road, Karachi</div></div></div>
+      <div class="contact-item"><div class="contact-icon">📞</div><div><div class="contact-label">Phone</div><div class="contact-value"><a href="tel:+923312620016">+92 331 2620016</a><br><a href="tel:02134554220">(021) 3455-4220</a></div></div></div>
+      <div class="contact-item"><div class="contact-icon">✉️</div><div><div class="contact-label">Email</div><div class="contact-value"><a href="mailto:yasinmotors@hotmail.com">yasinmotors@hotmail.com</a></div></div></div>
+    </div>
+    <div class="contact-ctas">
+      <a class="contact-wa" href="https://wa.me/923312620016" target="_blank">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        WhatsApp Now
+      </a>
+      <a class="contact-call" href="tel:+923312620016">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.92-1.06a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.82 16z"/></svg>
+        Call Us
+      </a>
+    </div>
+  </div>
+  <div class="contact-right">
+    <div class="hours-title">Showroom Hours</div>
+    <div class="hours-list">
+      <div class="hours-row"><span class="hours-day">Monday – Thursday</span><span class="hours-time">10:00 AM – 8:00 PM</span></div>
+      <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">10:00 AM – 1:00 PM &amp; 3:00 – 8:00 PM</span></div>
+      <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">10:00 AM – 8:00 PM</span></div>
+      <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">11:00 AM – 6:00 PM</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Yaseen <span>Motors</span></div>
+  <div class="footer-text">© 2025 Yaseen Motors · 151-M Laiba Tower, Khalid Bin Waleed Rd, Karachi</div>
+  <a class="btn-whatsapp" href="https://wa.me/923312620016" target="_blank" style="font-size:12px;padding:9px 16px">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    WhatsApp
+  </a>
+</footer>
+
+<script>
+// ── CAR DATA ──
+const WA_SVG='<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>';
+const PHONE_SVG='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.92-1.06a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.82 16z"/></svg>';
+
+const cars={
+  corolla22:{make:'Toyota · 2022',name:'Corolla Altis X',variant:'1.6L 4-Cylinder CVT Automatic',price:'PKR 68 Lac',wa:'Interested%20in%20Toyota%20Corolla%20Altis%20X%202022',images:['https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=900&q=85','https://images.unsplash.com/photo-1590362891991-f776e747a588?w=900&q=85','https://images.unsplash.com/photo-1617469767053-d3b523a0b982?w=900&q=85','https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=900&q=85','https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&q=85'],specs:[{l:'Year',v:'2022'},{l:'Mileage',v:'45,000 km'},{l:'Engine',v:'1.6L CVT'},{l:'Color',v:'Pearl White'},{l:'Fuel',v:'Petrol'},{l:'Transmission',v:'CVT Auto'}],desc:'One-owner Pearl White Altis X in excellent condition. Full service history available. Genuine mileage confirmed. Original paint throughout, no accidents. Comes with complete original documentation including registration book, token, and insurance.',features:['Push Start','Keyless Entry','Reverse Camera','Apple CarPlay','Android Auto','Cruise Control','17" Alloy Wheels','Climate Control','LED Fog Lights','ABS Brakes','6x Airbags','Parking Sensors']},
+  corolla21:{make:'Toyota · 2021',name:'Corolla Grande',variant:'1.8L 4-Cylinder CVT Automatic',price:'PKR 72 Lac',wa:'Interested%20in%20Toyota%20Corolla%20Grande%202021',images:['https://images.unsplash.com/photo-1590362891991-f776e747a588?w=900&q=85','https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=900&q=85','https://images.unsplash.com/photo-1617469767053-d3b523a0b982?w=900&q=85','https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&q=85','https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=900&q=85'],specs:[{l:'Year',v:'2021'},{l:'Mileage',v:'62,000 km'},{l:'Engine',v:'1.8L CVT'},{l:'Color',v:'Graphite'},{l:'Fuel',v:'Petrol'},{l:'Transmission',v:'CVT Auto'}],desc:'Stunning Graphite Corolla Grande with 1.8L engine. Top-of-the-line variant with all premium features. Genuine mileage, well-maintained by careful owner. Clean interior and exterior. All original parts, no repainting.',features:['Leather Seats','Push Start','Heated Front Seats','Reverse Camera','CarPlay/Android Auto','Lane Departure Warning','Pre-Collision System','Cruise Control','17" Alloys','Electric Sunroof','Digital Meter','Dual Climate']},
+  civic21:{make:'Honda · 2021',name:'Civic Oriel',variant:'1.5L Turbocharged CVT Automatic',price:'PKR 74 Lac',wa:'Interested%20in%20Honda%20Civic%20Oriel%20Turbo%202021',images:['https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=900&q=85','https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=900&q=85','https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&q=85','https://images.unsplash.com/photo-1563720360172-67b8f3dce741?w=900&q=85'],specs:[{l:'Year',v:'2021'},{l:'Mileage',v:'55,000 km'},{l:'Engine',v:'1.5L Turbo CVT'},{l:'Color',v:'Lunar Silver'},{l:'Fuel',v:'Petrol'},{l:'Transmission',v:'CVT Auto'}],desc:'A sporty and refined Civic Oriel Turbo in Lunar Silver Metallic. The 1.5L turbocharged engine delivers excellent performance. All features intact, genuine mileage with Honda service history.',features:['1.5T Turbo Engine','Push Start','Electric Sunroof','Reverse Camera','Lane Watch Camera','Paddle Shifters','17" Alloys','LED Headlights','Sport Mode','Honda Sensing','7" Touchscreen','USB Fast Charge']},
+  fortuner20:{make:'Toyota · 2020',name:'Fortuner Sigma 4',variant:'2.8L Diesel 4×4 Automatic (D-4D)',price:'PKR 1.35 Crore',wa:'Interested%20in%20Toyota%20Fortuner%20Sigma4%202020',images:['https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=900&q=85','https://images.unsplash.com/photo-1625047509168-a7026f36de04?w=900&q=85','https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=900&q=85','https://images.unsplash.com/photo-1546614042-7df3c24c9e5d?w=900&q=85','https://images.unsplash.com/photo-1512620240169-07c6a2e4bf29?w=900&q=85'],specs:[{l:'Year',v:'2020'},{l:'Mileage',v:'78,000 km'},{l:'Engine',v:'2.8L Diesel AT'},{l:'Color',v:'Super White'},{l:'Drive',v:'4×4 Full-Time'},{l:'Seats',v:'7 Seater'}],desc:'Top-spec Fortuner Sigma 4 in Super White. 2.8L diesel 4WD — the most capable Fortuner variant in Pakistan. Well-maintained with genuine mileage. Full service history, original documentation, and no auction damage.',features:['4×4 Full Drivetrain','2.8L Diesel Engine','7 Leather Seats','Power Tailgate','360° Camera','10" Touchscreen','Electric Sunroof','JBL Premium Audio','LED Headlights','Trailer Hitch','Diff Lock','TSS Safety Package']},
+  fortuner22:{make:'Toyota · 2022',name:'Fortuner Legender',variant:'2.7L Petrol Automatic (4×2)',price:'PKR 1.55 Crore',wa:'Interested%20in%20Toyota%20Fortuner%20Legender%202022',images:['https://images.unsplash.com/photo-1625047509168-a7026f36de04?w=900&q=85','https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=900&q=85','https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=900&q=85','https://images.unsplash.com/photo-1546614042-7df3c24c9e5d?w=900&q=85','https://images.unsplash.com/photo-1563720360172-67b8f3dce741?w=900&q=85'],specs:[{l:'Year',v:'2022'},{l:'Mileage',v:'40,000 km'},{l:'Engine',v:'2.7L Petrol AT'},{l:'Color',v:'Attitude Black'},{l:'Drive',v:'4×2'},{l:'Seats',v:'7 Seater'}],desc:'Stunning Legender variant in Attitude Black with sporty body kit and distinctive two-tone interior. Very low mileage. Single owner, purchased from authorized Toyota dealer.',features:['Legender Body Kit','Dual-Tone Interior','Push Start','12.3" Display','Digital Climate','Panoramic Sunroof','360° Camera','Wireless CarPlay','Head-Up Display','LED DRL','18" Alloys','TSS Safety Package']},
+  alto23:{make:'Suzuki · 2023',name:'Alto VXL',variant:'660cc AGS (Auto Gear Shift)',price:'PKR 26 Lac',wa:'Interested%20in%20Suzuki%20Alto%20VXL%202023',images:['https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=900&q=85','https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=900&q=85','https://images.unsplash.com/photo-1502877338535-766e1452684a?w=900&q=85','https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=900&q=85'],specs:[{l:'Year',v:'2023'},{l:'Mileage',v:'18,000 km'},{l:'Engine',v:'660cc AGS'},{l:'Color',v:'Cerulean Blue'},{l:'Fuel',v:'Petrol'},{l:'Transmission',v:'AGS Auto'}],desc:'Brand new condition Suzuki Alto VXL in Cerulean Blue with AGS automatic gear shift for effortless city driving. Excellent fuel economy — ~18 km/L. Just 18,000 km driven. Complete documentation, original paint.',features:['AGS Transmission','Digital Speedometer','Power Windows','Rear Defogger','USB Charging Port','ABS Brakes','Driver Airbag','Keyless Entry','14" Alloys','Auto AC','Child Lock','Fuel Economy ~18km/L']}
+};
+
+let currentCar=null,currentIdx=0;
+
+function openModal(id){
+  const car=cars[id];if(!car)return;
+  currentCar=car;currentIdx=0;
+  document.getElementById('modalTopTitle').textContent=car.name+' — '+car.make;
+  document.getElementById('mMake').textContent=car.make;
+  document.getElementById('mName').textContent=car.name;
+  document.getElementById('mVariant').textContent=car.variant;
+  document.getElementById('mPrice').innerHTML=car.price+'<span>· Negotiable</span>';
+  document.getElementById('mSpecs').innerHTML=car.specs.map(s=>`<div class="mspec"><div class="mspec-label">${s.l}</div><div class="mspec-value">${s.v}</div></div>`).join('');
+  document.getElementById('mDesc').textContent=car.desc;
+  document.getElementById('mCtas').innerHTML=`<a class="modal-wa" href="https://wa.me/923312620016?text=${car.wa}" target="_blank">${WA_SVG}WhatsApp Inquiry</a><a class="modal-call" href="tel:+923312620016">${PHONE_SVG}Call Now</a>`;
+  document.getElementById('mFeatures').innerHTML=car.features.map(f=>`<div class="feat-tag">${f}</div>`).join('');
+  renderGallery();
+  document.getElementById('carModal').classList.add('open');
+  document.body.style.overflow='hidden';
+  // scroll modal to top
+  document.getElementById('carModal').scrollTop=0;
+}
+
+function renderGallery(){
+  const car=currentCar;
+  const img=document.getElementById('galleryMainImg');
+  img.src=car.images[currentIdx];
+  img.alt=car.name+' photo '+(currentIdx+1);
+  document.getElementById('galleryCounter').textContent=(currentIdx+1)+' / '+car.images.length;
+  document.getElementById('galleryThumbs').innerHTML=car.images.map((src,i)=>`<img class="gallery-thumb${i===currentIdx?' active':''}" src="${src}" alt="thumb ${i+1}" onclick="setImg(${i})" loading="lazy">`).join('');
+}
+
+function setImg(i){currentIdx=i;renderGallery()}
+function galleryNav(dir){currentIdx=(currentIdx+dir+currentCar.images.length)%currentCar.images.length;renderGallery()}
+
+function closeModal(){
+  document.getElementById('carModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function handleOverlayClick(e){if(e.target===document.getElementById('carModal'))closeModal()}
+
+// FILTER
+function filterCars(type,btn){
+  document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.car-card').forEach(c=>{c.style.display=(type==='all'||c.dataset.type===type)?'':'none'});
+}
+
+// NAV
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open')}
+document.addEventListener('click',e=>{
+  const m=document.getElementById('mobileMenu'),h=document.querySelector('.hamburger');
+  if(m.classList.contains('open')&&!m.contains(e.target)&&!h.contains(e.target))m.classList.remove('open');
+});
+
+// KEYBOARD
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('carModal').classList.contains('open'))return;
+  if(e.key==='Escape')closeModal();
+  if(e.key==='ArrowLeft')galleryNav(-1);
+  if(e.key==='ArrowRight')galleryNav(1);
+});
+</script>
+</body>
+</html>
